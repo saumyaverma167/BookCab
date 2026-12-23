@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BookCab</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><b class="logo">BookCab</b><nav><span id="who"></span><button id="logout" class="ghost" hidden>Log out</button></nav></header>
+<div class="checker"></div>
+<main>
+  <section class="hero">
+    <div>
+      <h1>Your ride across town, fare shown up front.</h1>
+      <p>Pick two places, choose a cab and book. A free driver is assigned right away.</p>
+    </div>
+    <form id="bookForm" class="panel">
+      <label>Pickup<select name="pickup"></select></label>
+      <label>Drop<select name="dropoff"></select></label>
+      <fieldset>
+        <legend>Cab type</legend>
+        <label><input type="radio" name="type" value="mini" checked><span>Mini<small>4 seats</small></span></label>
+        <label><input type="radio" name="type" value="sedan"><span>Sedan<small>4 seats</small></span></label>
+        <label><input type="radio" name="type" value="suv"><span>SUV<small>6 seats</small></span></label>
+      </fieldset>
+      <div class="meter"><span id="km">0.0 km</span><output id="fare">₹0</output></div>
+      <button>Book cab</button>
+    </form>
+  </section>
+
+  <form id="authForm" class="panel">
+    <h2>Log in to book</h2>
+    <label id="nameRow" hidden>Name<input name="name" autocomplete="name"></label>
+    <label>Email<input name="email" type="email" required></label>
+    <label>Password<input name="password" type="password" minlength="6" required></label>
+    <button id="authBtn">Log in</button>
+    <button type="button" id="toggle" class="link">New here? Create an account</button>
+  </form>
+
+  <section id="history" hidden>
+    <h2 id="historyTitle">Your rides</h2>
+    <div id="rides"></div>
+  </section>
+</main>
+<p id="toast" role="status"></p>
+<script src="app.js"></script>
+</body>
+</html>
